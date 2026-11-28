@@ -1,7 +1,7 @@
 <table align="center" cellpadding="0" cellspacing="0" border="0">
   <tr>
     <td colspan="2">
-      <img src="./aurora-veil.svg?v=2" width="860" alt="Aurora">
+      <img src="./aurora.svg?v=2" width="860" alt="Aurora">
     </td>
   </tr>
   <tr>

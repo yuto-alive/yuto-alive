@@ -1,48 +1,69 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Aurora Veil animated landscape">
+
 <defs>
-  <!-- Night sky -->
-  <radialGradient id="av-sky" cx=".5" cy="1" r="1.1">
-    <stop offset="0" stop-color="#0e1b3a"/>
-    <stop offset=".55" stop-color="#070b22"/>
-    <stop offset="1" stop-color="#03050f"/>
+  <!-- Atmospheric sky -->
+  <linearGradient id="av-sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#020309"/>
+    <stop offset=".2" stop-color="#050817"/>
+    <stop offset=".48" stop-color="#0d1630"/>
+    <stop offset=".65" stop-color="#101b32"/>
+    <stop offset=".82" stop-color="#080e1e"/>
+    <stop offset="1" stop-color="#020309"/>
+  </linearGradient>
+
+  <!-- Cosmic dust -->
+  <radialGradient id="dust-blue">
+    <stop stop-color="#34436d" stop-opacity=".16"/>
+    <stop offset=".45" stop-color="#202e51" stop-opacity=".09"/>
+    <stop offset="1" stop-color="#10172b" stop-opacity="0"/>
+  </radialGradient>
+
+  <radialGradient id="dust-violet">
+    <stop stop-color="#4a365e" stop-opacity=".13"/>
+    <stop offset=".5" stop-color="#302342" stop-opacity=".06"/>
+    <stop offset="1" stop-color="#171023" stop-opacity="0"/>
   </radialGradient>
 
   <!-- Aurora palettes -->
-  <linearGradient id="av-teal" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#168f83" stop-opacity="0"/>
+  <linearGradient id="av-teal">
+    <stop stop-color="#168f83" stop-opacity="0"/>
     <stop offset=".2" stop-color="#21bfa5" stop-opacity=".35"/>
     <stop offset=".55" stop-color="#48d9b5" stop-opacity=".65"/>
     <stop offset=".85" stop-color="#21bfa5" stop-opacity=".35"/>
     <stop offset="1" stop-color="#168f83" stop-opacity="0"/>
   </linearGradient>
-  <linearGradient id="av-magenta" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#ff3d8a" stop-opacity="0"/>
+
+  <linearGradient id="av-magenta">
+    <stop stop-color="#ff3d8a" stop-opacity="0"/>
     <stop offset=".3" stop-color="#ff3d8a" stop-opacity=".45"/>
     <stop offset=".6" stop-color="#a78bfa" stop-opacity=".75"/>
     <stop offset=".85" stop-color="#ff3d8a" stop-opacity=".4"/>
     <stop offset="1" stop-color="#ff3d8a" stop-opacity="0"/>
   </linearGradient>
-  <linearGradient id="av-amber" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="#f4d35e" stop-opacity="0"/>
+
+  <linearGradient id="av-amber">
+    <stop stop-color="#f4d35e" stop-opacity="0"/>
     <stop offset=".5" stop-color="#fcd34d" stop-opacity=".55"/>
     <stop offset="1" stop-color="#f4d35e" stop-opacity="0"/>
   </linearGradient>
 
-  <!-- Edge feathering -->
+  <!-- Feathered aurora edges -->
   <linearGradient id="av-edge-amber" gradientUnits="userSpaceOnUse" x1="0" y1="113" x2="0" y2="205">
-    <stop offset="0" stop-color="white" stop-opacity="0"/>
+    <stop stop-color="white" stop-opacity="0"/>
     <stop offset=".05435" stop-color="white"/>
     <stop offset=".94565" stop-color="white"/>
     <stop offset="1" stop-color="white" stop-opacity="0"/>
   </linearGradient>
+
   <linearGradient id="av-edge-magenta" gradientUnits="userSpaceOnUse" x1="0" y1="87" x2="0" y2="207">
-    <stop offset="0" stop-color="white" stop-opacity="0"/>
+    <stop stop-color="white" stop-opacity="0"/>
     <stop offset=".04167" stop-color="white"/>
     <stop offset=".95833" stop-color="white"/>
     <stop offset="1" stop-color="white" stop-opacity="0"/>
   </linearGradient>
+
   <linearGradient id="av-edge-teal" gradientUnits="userSpaceOnUse" x1="0" y1="73" x2="0" y2="207">
-    <stop offset="0" stop-color="white" stop-opacity="0"/>
+    <stop stop-color="white" stop-opacity="0"/>
     <stop offset=".03731" stop-color="white"/>
     <stop offset=".96269" stop-color="white"/>
     <stop offset="1" stop-color="white" stop-opacity="0"/>
@@ -51,14 +72,16 @@
   <mask id="av-mask-amber" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="-100" y="113" width="1400" height="92">
     <rect x="-100" y="113" width="1400" height="92" fill="url(#av-edge-amber)"/>
   </mask>
+
   <mask id="av-mask-magenta" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="-100" y="87" width="1400" height="120">
     <rect x="-100" y="87" width="1400" height="120" fill="url(#av-edge-magenta)"/>
   </mask>
+
   <mask id="av-mask-teal" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="-100" y="73" width="1400" height="134">
     <rect x="-100" y="73" width="1400" height="134" fill="url(#av-edge-teal)"/>
   </mask>
 
-  <!-- Aurora turbulence -->
+  <!-- Flowing aurora turbulence -->
   <filter id="av-flow1" x="-30%" y="-50%" width="160%" height="200%">
     <feTurbulence type="fractalNoise" baseFrequency=".010 .018" numOctaves="3" seed="2" result="t1">
       <animate attributeName="baseFrequency" values=".010 .018;.015 .024;.010 .018" dur="24s" repeatCount="indefinite"/>
@@ -66,6 +89,7 @@
     </feTurbulence>
     <feDisplacementMap in="SourceGraphic" in2="t1" scale="76" xChannelSelector="R" yChannelSelector="G"/>
   </filter>
+
   <filter id="av-flow2" x="-30%" y="-50%" width="160%" height="200%">
     <feTurbulence type="fractalNoise" baseFrequency=".014 .020" numOctaves="3" seed="9" result="t2">
       <animate attributeName="baseFrequency" values=".014 .020;.019 .027;.014 .020" dur="18s" repeatCount="indefinite"/>
@@ -73,86 +97,166 @@
     </feTurbulence>
     <feDisplacementMap in="SourceGraphic" in2="t2" scale="62"/>
   </filter>
+
   <filter id="av-flow3" x="-30%" y="-50%" width="160%" height="200%">
     <feTurbulence type="fractalNoise" baseFrequency=".020 .028" numOctaves="3" seed="17" result="t3">
       <animate attributeName="seed" from="0" to="50" dur="22s" repeatCount="indefinite"/>
     </feTurbulence>
     <feDisplacementMap in="SourceGraphic" in2="t3" scale="42"/>
   </filter>
+
+  <!-- Grain -->
   <filter id="av-grain" x="0" y="0" width="100%" height="100%">
     <feTurbulence baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
     <feColorMatrix values="0 0 0 0 .95 0 0 0 0 .95 0 0 0 0 .95 0 0 0 .06 0"/>
   </filter>
 
+  <!-- Shared aurora source -->
+  <g id="av-curtains">
+    <g filter="url(#av-flow1)" opacity=".55">
+      <g mask="url(#av-mask-amber)">
+        <rect x="-100" y="113" width="1400" height="92" fill="url(#av-amber)"/>
+      </g>
+    </g>
+    <g filter="url(#av-flow2)" opacity=".85">
+      <g mask="url(#av-mask-magenta)">
+        <rect x="-100" y="87" width="1400" height="120" fill="url(#av-magenta)"/>
+      </g>
+    </g>
+    <g filter="url(#av-flow3)" opacity=".62">
+      <g mask="url(#av-mask-teal)">
+        <rect x="-100" y="73" width="1400" height="134" fill="url(#av-teal)"/>
+      </g>
+    </g>
+  </g>
+
   <!-- Mountain atmosphere -->
-  <linearGradient id="m-far" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#0b1229"/>
-    <stop offset=".6" stop-color="#0d1731"/>
-    <stop offset="1" stop-color="#0e1b3a"/>
+  <linearGradient id="m-far" x2="0" y2="1">
+    <stop stop-color="#0c1326"/>
+    <stop offset="1" stop-color="#101a30"/>
   </linearGradient>
-  <linearGradient id="m-back" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#090f24"/>
-    <stop offset=".55" stop-color="#0a1328"/>
-    <stop offset="1" stop-color="#101d36"/>
+
+  <linearGradient id="m-back" x2="0" y2="1">
+    <stop stop-color="#080d20"/>
+    <stop offset=".55" stop-color="#091122"/>
+    <stop offset="1" stop-color="#10192d"/>
   </linearGradient>
-  <linearGradient id="m-base" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#03050f"/>
+
+  <linearGradient id="m-base" x2="0" y2="1">
+    <stop stop-color="#03050f"/>
     <stop offset="1" stop-color="#010208"/>
   </linearGradient>
-  <linearGradient id="m-mid" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#101d2a"/>
-    <stop offset=".6" stop-color="#080e1b"/>
+
+  <linearGradient id="m-mid" x2="0" y2="1">
+    <stop stop-color="#0c1521"/>
+    <stop offset=".6" stop-color="#060b15"/>
     <stop offset="1" stop-color="#02030b"/>
   </linearGradient>
 
-  <!-- Animated mountain reflections -->
-  <linearGradient id="m-teal" x1="0" y1="0" x2=".2" y2="1">
-    <stop offset="0" stop-color="#224b50">
-      <animate attributeName="stop-color" values="#224b50;#2b595b;#254653;#224b50" dur="24s" repeatCount="indefinite"/>
-    </stop>
-    <stop offset=".35" stop-color="#153039">
-      <animate attributeName="stop-color" values="#153039;#193b40;#192c3d;#153039" dur="24s" repeatCount="indefinite"/>
-    </stop>
+  <!-- Rock palettes -->
+  <linearGradient id="m-teal" x2=".2" y2="1">
+    <stop stop-color="#132e35"/>
+    <stop offset=".35" stop-color="#0c2029"/>
     <stop offset="1" stop-color="#03050f"/>
   </linearGradient>
-  <linearGradient id="m-violet" x1="0" y1="0" x2=".2" y2="1">
-    <stop offset="0" stop-color="#40365b">
-      <animate attributeName="stop-color" values="#40365b;#493b65;#393650;#40365b" dur="18s" repeatCount="indefinite"/>
-    </stop>
-    <stop offset=".35" stop-color="#201f3d"/>
+
+  <linearGradient id="m-violet" x2=".2" y2="1">
+    <stop stop-color="#27233e"/>
+    <stop offset=".35" stop-color="#151529"/>
     <stop offset="1" stop-color="#03050f"/>
   </linearGradient>
-  <linearGradient id="m-blue" x1="0" y1="0" x2=".2" y2="1">
-    <stop offset="0" stop-color="#29435b">
-      <animate attributeName="stop-color" values="#29435b;#2d4c65;#293d54;#29435b" dur="22s" repeatCount="indefinite"/>
-    </stop>
-    <stop offset=".45" stop-color="#102035"/>
+
+  <linearGradient id="m-blue" x2=".2" y2="1">
+    <stop stop-color="#192c42"/>
+    <stop offset=".45" stop-color="#0a1728"/>
     <stop offset="1" stop-color="#03050f"/>
   </linearGradient>
 
   <!-- Snow palettes -->
   <linearGradient id="m-snowTeal" x1="0" y1=".3" x2="1" y2=".6">
-    <stop offset="0" stop-color="#171f30"/>
-    <stop offset=".3" stop-color="#293b45"/>
-    <stop offset=".55" stop-color="#48676e"/>
-    <stop offset=".8" stop-color="#64898e"/>
-    <stop offset="1" stop-color="#3c5c67"/>
-  </linearGradient>
-  <linearGradient id="m-snowViolet" x1="0" y1=".2" x2="1" y2=".55">
-    <stop offset="0" stop-color="#202031"/>
-    <stop offset=".35" stop-color="#343348"/>
-    <stop offset=".65" stop-color="#77738f"/>
-    <stop offset="1" stop-color="#4b4864"/>
-  </linearGradient>
-  <linearGradient id="m-snowBlue" x1="0" y1=".25" x2="1" y2=".6">
-    <stop offset="0" stop-color="#182132"/>
-    <stop offset=".35" stop-color="#303e51"/>
-    <stop offset=".7" stop-color="#677e98"/>
-    <stop offset="1" stop-color="#3d5068"/>
+    <stop stop-color="#111927"/>
+    <stop offset=".3" stop-color="#1d2c37"/>
+    <stop offset=".55" stop-color="#304951"/>
+    <stop offset=".8" stop-color="#415e68"/>
+    <stop offset="1" stop-color="#2b424e"/>
   </linearGradient>
 
+  <linearGradient id="m-snowViolet" x1="0" y1=".2" x2="1" y2=".55">
+    <stop stop-color="#181827"/>
+    <stop offset=".35" stop-color="#27263a"/>
+    <stop offset=".65" stop-color="#514e69"/>
+    <stop offset="1" stop-color="#353249"/>
+  </linearGradient>
+
+  <linearGradient id="m-snowBlue" x1="0" y1=".25" x2="1" y2=".6">
+    <stop stop-color="#121a29"/>
+    <stop offset=".35" stop-color="#233043"/>
+    <stop offset=".7" stop-color="#455b73"/>
+    <stop offset="1" stop-color="#2d4056"/>
+  </linearGradient>
+
+  <!-- Mountain geometry -->
+  <path id="m-shape" d="M0 290 80 264 150 280 210 248 280 272 340 236 420 264 490 246 580 280 640 254 720 286 800 252 880 278 950 260 1030 292 1100 270 1170 284 1200 272V320H0Z"/>
+
   <clipPath id="m-clip">
-    <path d="M0 290 80 264 150 280 210 248 280 272 340 236 420 264 490 246 580 280 640 254 720 286 800 252 880 278 950 260 1030 292 1100 270 1170 284 1200 272V320H0Z"/>
+    <use href="#m-shape"/>
+  </clipPath>
+
+  <!-- Illuminated faces -->
+  <path id="face1" d="M80 264 150 280 164 320H135L116 294Z"/>
+  <path id="face2" d="M210 248 280 272 296 320H229L238 291 216 278Z"/>
+  <path id="face3" d="M340 236 420 264 436 320H397L382 297 385 282 355 260Z"/>
+  <path id="face4" d="M490 246 580 280 596 320H555L526 285Z"/>
+  <path id="face5" d="M640 254 720 286 736 320H672L679 294 652 279 665 270Z"/>
+  <path id="face6" d="M800 252 880 278 896 320H866L852 286Z"/>
+  <path id="face7" d="M950 260 1030 292 1046 320H977L990 306 974 284Z"/>
+  <path id="face8" d="M1100 270 1170 284 1184 320H1155L1133 302 1140 288Z"/>
+
+  <!-- Irregular snow geometry -->
+  <path id="snow1" d="M59 271 80 264 107 271 115 276 101 274 94 278 81 270 73 275 66 273Z"/>
+  <path id="snow2" d="M302 259 340 236 382 251 389 254 373 251 368 257 356 250 351 257 339 246 329 252 321 250 310 260Z"/>
+  <path id="snow3" d="M308 263 320 257 325 259 315 266Z"/>
+  <path id="snow4" d="M480 250 490 246 504 251 516 256 503 254 496 257 487 251Z"/>
+  <path id="snow5" d="M610 268 640 254 673 267 682 271 665 267 657 273 646 263 638 269 628 264 620 270Z"/>
+  <path id="snow6" d="M915 270 950 260 978 272 966 270 957 275 949 268 936 274 928 271Z"/>
+  <path id="snow7" d="M1082 276 1100 270 1124 275 1131 280 1117 277 1109 281 1101 276 1091 280Z"/>
+
+  <!-- Synchronized mountain illumination -->
+  <linearGradient id="reflection-fade" gradientUnits="userSpaceOnUse" x1="0" y1="235" x2="0" y2="320">
+    <stop stop-color="white"/>
+    <stop offset=".35" stop-color="white" stop-opacity=".8"/>
+    <stop offset=".75" stop-color="white" stop-opacity=".22"/>
+    <stop offset="1" stop-color="white" stop-opacity="0"/>
+  </linearGradient>
+
+  <mask id="reflection-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="210" width="1200" height="110">
+    <g fill="url(#reflection-fade)" transform="translate(0,-48) scale(1,1.15)">
+      <use href="#face1"/>
+      <use href="#face2"/>
+      <use href="#face3"/>
+      <use href="#face4"/>
+      <use href="#face5"/>
+      <use href="#face6"/>
+      <use href="#face7"/>
+      <use href="#face8"/>
+      <g opacity=".55">
+        <use href="#snow1"/>
+        <use href="#snow2"/>
+        <use href="#snow3"/>
+        <use href="#snow4"/>
+        <use href="#snow5"/>
+        <use href="#snow6"/>
+        <use href="#snow7"/>
+      </g>
+    </g>
+  </mask>
+
+  <filter id="reflection-soft" x="-20%" y="-50%" width="140%" height="200%">
+    <feGaussianBlur stdDeviation="8 3"/>
+  </filter>
+
+  <clipPath id="reflection-clip">
+    <use href="#m-shape" transform="translate(0,-48) scale(1,1.15)"/>
   </clipPath>
 </defs>
 
@@ -215,9 +319,77 @@
   .s54{animation:avTwinkle 3.94s ease-in-out -2.14s infinite}
 </style>
 
-<!-- Sky -->
+<!-- Atmospheric background -->
 <rect width="1200" height="320" fill="url(#av-sky)"/>
+
+<!-- Cosmic dust -->
+<ellipse cx="230" cy="63" rx="250" ry="52" fill="url(#dust-blue)" transform="rotate(-12 230 63)"/>
+<ellipse cx="570" cy="94" rx="290" ry="65" fill="url(#dust-violet)" transform="rotate(-8 570 94)"/>
+<ellipse cx="940" cy="60" rx="220" ry="45" fill="url(#dust-blue)" transform="rotate(9 940 60)"/>
+<ellipse cx="780" cy="202" rx="350" ry="51" fill="url(#dust-violet)" opacity=".45"/>
+
 <rect width="1200" height="320" filter="url(#av-grain)" opacity=".4"/>
+
+<!-- Distant star clusters -->
+<g fill="#c2cde5" opacity=".19">
+  <circle cx="152" cy="73" r=".3"/>
+  <circle cx="157" cy="69" r=".23"/>
+  <circle cx="166" cy="77" r=".42"/>
+  <circle cx="174" cy="65" r=".26"/>
+  <circle cx="181" cy="81" r=".33"/>
+  <circle cx="194" cy="71" r=".24"/>
+  <circle cx="202" cy="85" r=".38"/>
+  <circle cx="217" cy="76" r=".28"/>
+  <circle cx="227" cy="90" r=".33"/>
+  <circle cx="239" cy="81" r=".22"/>
+  <circle cx="254" cy="68" r=".31"/>
+  <circle cx="269" cy="93" r=".27"/>
+  <circle cx="425" cy="53" r=".29"/>
+  <circle cx="435" cy="58" r=".33"/>
+  <circle cx="441" cy="71" r=".25"/>
+  <circle cx="456" cy="49" r=".32"/>
+  <circle cx="464" cy="78" r=".39"/>
+  <circle cx="479" cy="69" r=".25"/>
+  <circle cx="496" cy="81" r=".34"/>
+  <circle cx="507" cy="73" r=".28"/>
+  <circle cx="523" cy="89" r=".37"/>
+  <circle cx="540" cy="77" r=".23"/>
+  <circle cx="558" cy="93" r=".26"/>
+  <circle cx="864" cy="56" r=".25"/>
+  <circle cx="879" cy="62" r=".38"/>
+  <circle cx="889" cy="74" r=".26"/>
+  <circle cx="903" cy="56" r=".31"/>
+  <circle cx="916" cy="70" r=".22"/>
+  <circle cx="925" cy="83" r=".35"/>
+  <circle cx="939" cy="76" r=".24"/>
+  <circle cx="951" cy="60" r=".39"/>
+  <circle cx="967" cy="81" r=".25"/>
+  <circle cx="983" cy="69" r=".29"/>
+  <circle cx="1003" cy="87" r=".31"/>
+  <circle cx="1014" cy="74" r=".26"/>
+</g>
+
+<g fill="#b9a9d9" opacity=".12">
+  <circle cx="283" cy="86" r=".3"/>
+  <circle cx="297" cy="78" r=".24"/>
+  <circle cx="309" cy="92" r=".28"/>
+  <circle cx="326" cy="85" r=".38"/>
+  <circle cx="342" cy="96" r=".26"/>
+  <circle cx="355" cy="83" r=".22"/>
+  <circle cx="371" cy="90" r=".33"/>
+  <circle cx="582" cy="69" r=".28"/>
+  <circle cx="597" cy="83" r=".34"/>
+  <circle cx="614" cy="74" r=".23"/>
+  <circle cx="629" cy="92" r=".36"/>
+  <circle cx="641" cy="78" r=".25"/>
+  <circle cx="657" cy="88" r=".32"/>
+  <circle cx="674" cy="73" r=".27"/>
+  <circle cx="699" cy="86" r=".31"/>
+  <circle cx="1032" cy="96" r=".26"/>
+  <circle cx="1048" cy="84" r=".33"/>
+  <circle cx="1061" cy="91" r=".22"/>
+  <circle cx="1083" cy="77" r=".3"/>
+</g>
 
 <!-- Upper stars -->
 <g id="av-stars-upper" fill="#eef2fb">
@@ -361,37 +533,23 @@
   <circle cx="1183.4" cy="298.3" r="1.03" class="s54"/>
 </g>
 
-<!-- Aurora curtains -->
-<g filter="url(#av-flow1)" opacity=".55">
-  <g mask="url(#av-mask-amber)">
-    <rect x="-100" y="113" width="1400" height="92" fill="url(#av-amber)"/>
-  </g>
-</g>
-<g filter="url(#av-flow2)" opacity=".85">
-  <g mask="url(#av-mask-magenta)">
-    <rect x="-100" y="87" width="1400" height="120" fill="url(#av-magenta)"/>
-  </g>
-</g>
-<g filter="url(#av-flow3)" opacity=".62">
-  <g mask="url(#av-mask-teal)">
-    <rect x="-100" y="73" width="1400" height="134" fill="url(#av-teal)"/>
-  </g>
-</g>
+<!-- Farthest mountain range -->
+<path d="M0 270 82 245 147 263 235 236 306 259 372 242 448 263 510 231 586 258 650 244 726 265 789 237 861 255 941 232 1013 260 1088 241 1154 256 1200 247V320H0Z"
+  fill="url(#m-far)"/>
 
-<!-- Horizon glow -->
+<!-- Flowing aurora -->
+<use href="#av-curtains"/>
+
+<!-- Horizon mist -->
 <g opacity=".12" filter="url(#av-flow2)" transform="translate(0,300) scale(1,-.35)">
   <rect x="-100" y="92" width="1400" height="110" fill="url(#av-magenta)"/>
 </g>
-
-<!-- Farthest mountain range -->
-<path d="M0 258 82 233 147 251 235 224 306 247 372 230 448 251 510 219 586 246 650 232 726 253 789 225 861 243 941 220 1013 248 1088 229 1154 244 1200 235V320H0Z"
-  fill="url(#m-far)" opacity=".65"/>
 
 <!-- Middle mountain range -->
 <path d="M0 275 55 256 113 269 164 242 237 268 289 249 347 273 406 240 469 263 535 250 597 270 694 239 768 267 831 256 881 272 914 236 979 263 1038 249 1092 273 1150 245 1200 263V320H0Z"
   fill="url(#m-back)"/>
 
-<g fill="#354359" opacity=".5">
+<g fill="#354359" opacity=".4">
   <path d="M164 242 185 249 179 253 169 249 158 252 151 248Z"/>
   <path d="M406 240 430 249 417 251 408 246 398 250 395 246Z"/>
   <path d="M694 239 715 247 708 252 699 247 687 250 681 246Z"/>
@@ -399,15 +557,15 @@
 </g>
 
 <path d="M0 275 55 256 113 269 164 242 237 268 289 249 347 273 406 240 469 263 535 250 597 270 694 239 768 267 831 256 881 272 914 236 979 263 1038 249 1092 273 1150 245 1200 263"
-  fill="none" stroke="#3fffe6" stroke-width=".6" opacity=".13"/>
+  fill="none" stroke="#3fffe6" stroke-width=".6" opacity=".10"/>
 
 <!-- Foreground mountains -->
 <g transform="translate(0,-48) scale(1,1.15)">
-  <path d="M0 290 80 264 150 280 210 248 280 272 340 236 420 264 490 246 580 280 640 254 720 286 800 252 880 278 950 260 1030 292 1100 270 1170 284 1200 272V320H0Z"
-    fill="url(#m-base)"/>
+  <use href="#m-shape" fill="url(#m-base)"/>
 
   <g clip-path="url(#m-clip)">
-    <!-- Transitional rock faces -->
+
+    <!-- Transitional rock surfaces -->
     <g fill="url(#m-mid)">
       <path d="M80 264 150 280 164 320H112L101 297 109 289Z"/>
       <path d="M210 248 280 272 296 320H205L219 298 201 283 213 267Z"/>
@@ -421,37 +579,51 @@
 
     <!-- Illuminated rock faces -->
     <g fill="url(#m-blue)">
-      <path d="M80 264 150 280 164 320H135L116 294Z"/>
-      <path d="M640 254 720 286 736 320H672L679 294 652 279 665 270Z"/>
-      <path d="M1100 270 1170 284 1184 320H1155L1133 302 1140 288Z"/>
+      <use href="#face1"/>
+      <use href="#face5"/>
+      <use href="#face8"/>
     </g>
+
     <g fill="url(#m-violet)">
-      <path d="M210 248 280 272 296 320H229L238 291 216 278Z"/>
-      <path d="M950 260 1030 292 1046 320H977L990 306 974 284Z"/>
+      <use href="#face2"/>
+      <use href="#face7"/>
     </g>
+
     <g fill="url(#m-teal)">
-      <path d="M340 236 420 264 436 320H397L382 297 385 282 355 260Z"/>
-      <path d="M490 246 580 280 596 320H555L526 285Z"/>
-      <path d="M800 252 880 278 896 320H866L852 286Z"/>
+      <use href="#face3"/>
+      <use href="#face4"/>
+      <use href="#face6"/>
     </g>
 
-    <!-- Irregular snow accumulation -->
+    <!-- Snow accumulation -->
     <g fill="url(#m-snowBlue)">
-      <path d="M59 271 80 264 107 271 115 276 101 274 94 278 81 270 73 275 66 273Z" opacity=".72"/>
-      <path d="M610 268 640 254 673 267 682 271 665 267 657 273 646 263 638 269 628 264 620 270Z" opacity=".9"/>
-      <path d="M1082 276 1100 270 1124 275 1131 280 1117 277 1109 281 1101 276 1091 280Z" opacity=".65"/>
+      <use href="#snow1" opacity=".72"/>
+      <use href="#snow5" opacity=".9"/>
+      <use href="#snow7" opacity=".65"/>
     </g>
-    <g fill="url(#m-snowTeal)">
-      <path d="M302 259 340 236 382 251 389 254 373 251 368 257 356 250 351 257 339 246 329 252 321 250 310 260Z"/>
-      <path d="M308 263 320 257 325 259 315 266Z" opacity=".5"/>
-      <path d="M480 250 490 246 504 251 516 256 503 254 496 257 487 251Z" opacity=".42"/>
-    </g>
-    <path d="M915 270 950 260 978 272 966 270 957 275 949 268 936 274 928 271Z"
-      fill="url(#m-snowViolet)" opacity=".85"/>
-  </g>
 
-  <!-- Foreground skyline highlight -->
-  <path d="M0 290 80 264 150 280 210 248 280 272 340 236 420 264 490 246 580 280 640 254 720 286 800 252 880 278 950 260 1030 292 1100 270 1170 284 1200 272"
-    fill="none" stroke="#3fffe6" stroke-width=".6" opacity=".35"/>
+    <g fill="url(#m-snowTeal)">
+      <use href="#snow2"/>
+      <use href="#snow3" opacity=".5"/>
+      <use href="#snow4" opacity=".42"/>
+    </g>
+
+    <use href="#snow6" fill="url(#m-snowViolet)" opacity=".85"/>
+  </g>
 </g>
+
+<!-- Synchronized aurora reflections -->
+<g clip-path="url(#reflection-clip)">
+  <g mask="url(#reflection-mask)" opacity=".19">
+    <g filter="url(#reflection-soft)">
+      <use href="#av-curtains" transform="translate(0,192) scale(1,.55)"/>
+    </g>
+  </g>
+</g>
+
+<!-- Foreground skyline highlight -->
+<path d="M0 290 80 264 150 280 210 248 280 272 340 236 420 264 490 246 580 280 640 254 720 286 800 252 880 278 950 260 1030 292 1100 270 1170 284 1200 272"
+  transform="translate(0,-48) scale(1,1.15)"
+  fill="none" stroke="#3fffe6" stroke-width=".6" opacity=".28"/>
+
 </svg>

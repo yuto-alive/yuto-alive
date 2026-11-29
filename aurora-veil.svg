@@ -1,7 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Aurora Veil animated landscape">
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1200 320"
+     width="1200" height="320"
+     role="img" aria-label="Aurora Veil animated landscape">
 
 <defs>
-  <!-- Atmospheric sky -->
+
+  <!-- ==================== SKY ==================== -->
+
   <linearGradient id="av-sky" x1="0" y1="0" x2="0" y2="1">
     <stop offset="0" stop-color="#020309"/>
     <stop offset=".2" stop-color="#050817"/>
@@ -11,7 +16,6 @@
     <stop offset="1" stop-color="#020309"/>
   </linearGradient>
 
-  <!-- Cosmic dust -->
   <radialGradient id="dust-blue">
     <stop stop-color="#34436d" stop-opacity=".16"/>
     <stop offset=".45" stop-color="#202e51" stop-opacity=".09"/>
@@ -24,7 +28,8 @@
     <stop offset="1" stop-color="#171023" stop-opacity="0"/>
   </radialGradient>
 
-  <!-- Aurora palettes -->
+  <!-- ==================== AURORA ==================== -->
+
   <linearGradient id="av-teal">
     <stop stop-color="#168f83" stop-opacity="0"/>
     <stop offset=".2" stop-color="#21bfa5" stop-opacity=".35"/>
@@ -47,90 +52,130 @@
     <stop offset="1" stop-color="#f4d35e" stop-opacity="0"/>
   </linearGradient>
 
-  <!-- Feathered aurora edges -->
-  <linearGradient id="av-edge-amber" gradientUnits="userSpaceOnUse" x1="0" y1="113" x2="0" y2="205">
+  <linearGradient id="av-edge-amber"
+    gradientUnits="userSpaceOnUse"
+    x1="0" y1="113" x2="0" y2="205">
     <stop stop-color="white" stop-opacity="0"/>
     <stop offset=".05435" stop-color="white"/>
     <stop offset=".94565" stop-color="white"/>
     <stop offset="1" stop-color="white" stop-opacity="0"/>
   </linearGradient>
 
-  <linearGradient id="av-edge-magenta" gradientUnits="userSpaceOnUse" x1="0" y1="87" x2="0" y2="207">
+  <linearGradient id="av-edge-magenta"
+    gradientUnits="userSpaceOnUse"
+    x1="0" y1="87" x2="0" y2="207">
     <stop stop-color="white" stop-opacity="0"/>
     <stop offset=".04167" stop-color="white"/>
     <stop offset=".95833" stop-color="white"/>
     <stop offset="1" stop-color="white" stop-opacity="0"/>
   </linearGradient>
 
-  <linearGradient id="av-edge-teal" gradientUnits="userSpaceOnUse" x1="0" y1="73" x2="0" y2="207">
+  <linearGradient id="av-edge-teal"
+    gradientUnits="userSpaceOnUse"
+    x1="0" y1="73" x2="0" y2="207">
     <stop stop-color="white" stop-opacity="0"/>
     <stop offset=".03731" stop-color="white"/>
     <stop offset=".96269" stop-color="white"/>
     <stop offset="1" stop-color="white" stop-opacity="0"/>
   </linearGradient>
 
-  <mask id="av-mask-amber" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="-100" y="113" width="1400" height="92">
-    <rect x="-100" y="113" width="1400" height="92" fill="url(#av-edge-amber)"/>
+  <mask id="av-mask-amber"
+    maskUnits="userSpaceOnUse"
+    maskContentUnits="userSpaceOnUse"
+    x="-100" y="113" width="1400" height="92">
+    <rect x="-100" y="113" width="1400" height="92"
+          fill="url(#av-edge-amber)"/>
   </mask>
 
-  <mask id="av-mask-magenta" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="-100" y="87" width="1400" height="120">
-    <rect x="-100" y="87" width="1400" height="120" fill="url(#av-edge-magenta)"/>
+  <mask id="av-mask-magenta"
+    maskUnits="userSpaceOnUse"
+    maskContentUnits="userSpaceOnUse"
+    x="-100" y="87" width="1400" height="120">
+    <rect x="-100" y="87" width="1400" height="120"
+          fill="url(#av-edge-magenta)"/>
   </mask>
 
-  <mask id="av-mask-teal" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="-100" y="73" width="1400" height="134">
-    <rect x="-100" y="73" width="1400" height="134" fill="url(#av-edge-teal)"/>
+  <mask id="av-mask-teal"
+    maskUnits="userSpaceOnUse"
+    maskContentUnits="userSpaceOnUse"
+    x="-100" y="73" width="1400" height="134">
+    <rect x="-100" y="73" width="1400" height="134"
+          fill="url(#av-edge-teal)"/>
   </mask>
 
-  <!-- Flowing aurora turbulence -->
+  <!-- Flowing turbulence -->
+
   <filter id="av-flow1" x="-30%" y="-50%" width="160%" height="200%">
-    <feTurbulence type="fractalNoise" baseFrequency=".010 .018" numOctaves="3" seed="2" result="t1">
-      <animate attributeName="baseFrequency" values=".010 .018;.015 .024;.010 .018" dur="24s" repeatCount="indefinite"/>
-      <animate attributeName="seed" from="0" to="40" dur="40s" repeatCount="indefinite"/>
+    <feTurbulence type="fractalNoise"
+      baseFrequency=".010 .018" numOctaves="3" seed="2" result="t1">
+      <animate attributeName="baseFrequency"
+        values=".010 .018;.015 .024;.010 .018"
+        dur="24s" repeatCount="indefinite"/>
+      <animate attributeName="seed"
+        from="0" to="40" dur="40s" repeatCount="indefinite"/>
     </feTurbulence>
-    <feDisplacementMap in="SourceGraphic" in2="t1" scale="76" xChannelSelector="R" yChannelSelector="G"/>
+    <feDisplacementMap in="SourceGraphic" in2="t1"
+      scale="76" xChannelSelector="R" yChannelSelector="G"/>
   </filter>
 
   <filter id="av-flow2" x="-30%" y="-50%" width="160%" height="200%">
-    <feTurbulence type="fractalNoise" baseFrequency=".014 .020" numOctaves="3" seed="9" result="t2">
-      <animate attributeName="baseFrequency" values=".014 .020;.019 .027;.014 .020" dur="18s" repeatCount="indefinite"/>
-      <animate attributeName="seed" from="0" to="30" dur="32s" repeatCount="indefinite"/>
+    <feTurbulence type="fractalNoise"
+      baseFrequency=".014 .020" numOctaves="3" seed="9" result="t2">
+      <animate attributeName="baseFrequency"
+        values=".014 .020;.019 .027;.014 .020"
+        dur="18s" repeatCount="indefinite"/>
+      <animate attributeName="seed"
+        from="0" to="30" dur="32s" repeatCount="indefinite"/>
     </feTurbulence>
     <feDisplacementMap in="SourceGraphic" in2="t2" scale="62"/>
   </filter>
 
   <filter id="av-flow3" x="-30%" y="-50%" width="160%" height="200%">
-    <feTurbulence type="fractalNoise" baseFrequency=".020 .028" numOctaves="3" seed="17" result="t3">
-      <animate attributeName="seed" from="0" to="50" dur="22s" repeatCount="indefinite"/>
+    <feTurbulence type="fractalNoise"
+      baseFrequency=".020 .028" numOctaves="3" seed="17" result="t3">
+      <animate attributeName="seed"
+        from="0" to="50" dur="22s" repeatCount="indefinite"/>
     </feTurbulence>
     <feDisplacementMap in="SourceGraphic" in2="t3" scale="42"/>
   </filter>
 
-  <!-- Grain -->
   <filter id="av-grain" x="0" y="0" width="100%" height="100%">
-    <feTurbulence baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
-    <feColorMatrix values="0 0 0 0 .95 0 0 0 0 .95 0 0 0 0 .95 0 0 0 .06 0"/>
+    <feTurbulence baseFrequency=".9"
+      numOctaves="2" stitchTiles="stitch"/>
+    <feColorMatrix
+      values="0 0 0 0 .95
+              0 0 0 0 .95
+              0 0 0 0 .95
+              0 0 0 .06 0"/>
   </filter>
 
-  <!-- Shared aurora source -->
+  <!-- Shared animated light source -->
+
   <g id="av-curtains">
     <g filter="url(#av-flow1)" opacity=".55">
       <g mask="url(#av-mask-amber)">
-        <rect x="-100" y="113" width="1400" height="92" fill="url(#av-amber)"/>
+        <rect x="-100" y="113" width="1400" height="92"
+              fill="url(#av-amber)"/>
       </g>
     </g>
+
     <g filter="url(#av-flow2)" opacity=".85">
       <g mask="url(#av-mask-magenta)">
-        <rect x="-100" y="87" width="1400" height="120" fill="url(#av-magenta)"/>
+        <rect x="-100" y="87" width="1400" height="120"
+              fill="url(#av-magenta)"/>
       </g>
     </g>
+
     <g filter="url(#av-flow3)" opacity=".62">
       <g mask="url(#av-mask-teal)">
-        <rect x="-100" y="73" width="1400" height="134" fill="url(#av-teal)"/>
+        <rect x="-100" y="73" width="1400" height="134"
+              fill="url(#av-teal)"/>
       </g>
     </g>
   </g>
 
-  <!-- Mountain atmosphere -->
+  <!-- ==================== MOUNTAINS ==================== -->
+
   <linearGradient id="m-far" x2="0" y2="1">
     <stop stop-color="#0c1326"/>
     <stop offset="1" stop-color="#101a30"/>
@@ -153,7 +198,6 @@
     <stop offset="1" stop-color="#02030b"/>
   </linearGradient>
 
-  <!-- Rock palettes -->
   <linearGradient id="m-teal" x2=".2" y2="1">
     <stop stop-color="#132e35"/>
     <stop offset=".35" stop-color="#0c2029"/>
@@ -172,7 +216,6 @@
     <stop offset="1" stop-color="#03050f"/>
   </linearGradient>
 
-  <!-- Snow palettes -->
   <linearGradient id="m-snowTeal" x1="0" y1=".3" x2="1" y2=".6">
     <stop stop-color="#111927"/>
     <stop offset=".3" stop-color="#1d2c37"/>
@@ -195,14 +238,18 @@
     <stop offset="1" stop-color="#2d4056"/>
   </linearGradient>
 
-  <!-- Mountain geometry -->
-  <path id="m-shape" d="M0 290 80 264 150 280 210 248 280 272 340 236 420 264 490 246 580 280 640 254 720 286 800 252 880 278 950 260 1030 292 1100 270 1170 284 1200 272V320H0Z"/>
+  <path id="m-shape"
+    d="M0 290 80 264 150 280 210 248 280 272
+       340 236 420 264 490 246 580 280 640 254
+       720 286 800 252 880 278 950 260 1030 292
+       1100 270 1170 284 1200 272V320H0Z"/>
 
   <clipPath id="m-clip">
     <use href="#m-shape"/>
   </clipPath>
 
-  <!-- Illuminated faces -->
+  <!-- Rock faces -->
+
   <path id="face1" d="M80 264 150 280 164 320H135L116 294Z"/>
   <path id="face2" d="M210 248 280 272 296 320H229L238 291 216 278Z"/>
   <path id="face3" d="M340 236 420 264 436 320H397L382 297 385 282 355 260Z"/>
@@ -212,7 +259,8 @@
   <path id="face7" d="M950 260 1030 292 1046 320H977L990 306 974 284Z"/>
   <path id="face8" d="M1100 270 1170 284 1184 320H1155L1133 302 1140 288Z"/>
 
-  <!-- Irregular snow geometry -->
+  <!-- Snow geometry -->
+
   <path id="snow1" d="M59 271 80 264 107 271 115 276 101 274 94 278 81 270 73 275 66 273Z"/>
   <path id="snow2" d="M302 259 340 236 382 251 389 254 373 251 368 257 356 250 351 257 339 246 329 252 321 250 310 260Z"/>
   <path id="snow3" d="M308 263 320 257 325 259 315 266Z"/>
@@ -221,16 +269,23 @@
   <path id="snow6" d="M915 270 950 260 978 272 966 270 957 275 949 268 936 274 928 271Z"/>
   <path id="snow7" d="M1082 276 1100 270 1124 275 1131 280 1117 277 1109 281 1101 276 1091 280Z"/>
 
-  <!-- Synchronized mountain illumination -->
-  <linearGradient id="reflection-fade" gradientUnits="userSpaceOnUse" x1="0" y1="235" x2="0" y2="320">
+  <!-- Mountain reflections -->
+
+  <linearGradient id="reflection-fade"
+    gradientUnits="userSpaceOnUse" x1="0" y1="235" x2="0" y2="320">
     <stop stop-color="white"/>
     <stop offset=".35" stop-color="white" stop-opacity=".8"/>
     <stop offset=".75" stop-color="white" stop-opacity=".22"/>
     <stop offset="1" stop-color="white" stop-opacity="0"/>
   </linearGradient>
 
-  <mask id="reflection-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="210" width="1200" height="110">
-    <g fill="url(#reflection-fade)" transform="translate(0,-48) scale(1,1.15)">
+  <mask id="reflection-mask"
+    maskUnits="userSpaceOnUse"
+    maskContentUnits="userSpaceOnUse"
+    x="0" y="210" width="1200" height="110">
+
+    <g fill="url(#reflection-fade)"
+       transform="translate(0,-48) scale(1,1.15)">
       <use href="#face1"/>
       <use href="#face2"/>
       <use href="#face3"/>
@@ -239,6 +294,7 @@
       <use href="#face6"/>
       <use href="#face7"/>
       <use href="#face8"/>
+
       <g opacity=".55">
         <use href="#snow1"/>
         <use href="#snow2"/>
@@ -251,17 +307,297 @@
     </g>
   </mask>
 
-  <filter id="reflection-soft" x="-20%" y="-50%" width="140%" height="200%">
+  <filter id="reflection-soft"
+    x="-20%" y="-50%" width="140%" height="200%">
     <feGaussianBlur stdDeviation="8 3"/>
   </filter>
 
   <clipPath id="reflection-clip">
     <use href="#m-shape" transform="translate(0,-48) scale(1,1.15)"/>
   </clipPath>
+
+  <!-- ==================== FOREST V5 ==================== -->
+
+  <radialGradient id="forest-haze">
+    <stop stop-color="#263e56" stop-opacity=".17"/>
+    <stop offset=".5" stop-color="#192b42" stop-opacity=".07"/>
+    <stop offset="1" stop-color="#101829" stop-opacity="0"/>
+  </radialGradient>
+
+  <linearGradient id="forest-deep"
+    gradientUnits="userSpaceOnUse" x1="0" y1="286" x2="0" y2="313">
+    <stop stop-color="#0b1420"/>
+    <stop offset="1" stop-color="#080e17"/>
+  </linearGradient>
+
+  <linearGradient id="forest-middle"
+    gradientUnits="userSpaceOnUse" x1="0" y1="292" x2="0" y2="320">
+    <stop stop-color="#09141b"/>
+    <stop offset=".55" stop-color="#060e15"/>
+    <stop offset="1" stop-color="#03060b"/>
+  </linearGradient>
+
+  <linearGradient id="forest-front"
+    gradientUnits="userSpaceOnUse" x1="0" y1="300" x2="0" y2="320">
+    <stop stop-color="#0b151b"/>
+    <stop offset=".45" stop-color="#04090e"/>
+    <stop offset="1" stop-color="#010305"/>
+  </linearGradient>
+
+  <!-- Five detailed reusable pine silhouettes -->
+
+  <path id="pine-a"
+    d="M0 -40L2 -32 1 -33 5 -25 2 -27
+       7 -19 3 -21 9 -12 5 -14 12 -5
+       6 -7 10 -1 2 -3 1 4 -1 4
+       -2 -3 -9 0 -6 -7 -12 -5
+       -7 -13 -10 -11 -4 -21 -7 -19
+       -2 -27 -4 -25 -1 -33Z"/>
+
+  <path id="pine-b"
+    d="M0 -40L3 -30 1 -31 6 -23 3 -24
+       8 -17 4 -19 11 -10 6 -12 13 -3
+       4 -6 8 0 1 -2 1 4 -1 4
+       -2 -2 -10 0 -7 -6 -12 -4
+       -6 -14 -9 -12 -3 -22 -6 -20
+       -2 -29 -4 -27Z"/>
+
+  <path id="pine-c"
+    d="M0 -40L2 -29 5 -23 2 -25
+       6 -17 4 -18 9 -9 5 -11
+       10 -3 2 -5 1 4 -1 4
+       -2 -4 -8 -2 -5 -10 -9 -8
+       -4 -19 -6 -17 -2 -26 -3 -25Z"/>
+
+  <path id="pine-d"
+    d="M0 -40L2 -34 1 -31 5 -26 3 -27
+       7 -22 4 -22 8 -15 5 -17
+       10 -9 6 -11 13 -4 4 -6 9 0
+       1 -2 1 4 -1 4 -2 -2 -11 1
+       -7 -5 -10 -4 -5 -12 -8 -11
+       -4 -19 -6 -18 -2 -27 -4 -25 -1 -34Z"/>
+
+  <path id="pine-e"
+    d="M0 -40L3 -31 2 -32 4 -25 2 -26
+       7 -20 3 -22 8 -15 4 -16
+       11 -8 6 -10 9 -3 3 -4
+       1 4 -1 4 -2 -3 -12 0
+       -7 -6 -11 -6 -6 -13 -9 -14
+       -4 -21 -6 -20 -2 -29 -4 -28Z"/>
+
+  <!-- Small groups of five irregular trees.
+       These are reused to construct larger clusters. -->
+
+  <g id="grove-a">
+    <use href="#pine-a" transform="translate(0 1) scale(.25 .34)"/>
+    <use href="#pine-c" transform="translate(5 -1) scale(.21 .27)"/>
+    <use href="#pine-b" transform="translate(11 1) scale(.29 .39)"/>
+    <use href="#pine-e" transform="translate(17 0) scale(.19 .26)"/>
+    <use href="#pine-d" transform="translate(23 2) scale(.24 .31)"/>
+  </g>
+
+  <g id="grove-b">
+    <use href="#pine-d" transform="translate(0 0) scale(.22 .29)"/>
+    <use href="#pine-b" transform="translate(6 2) scale(.27 .37)"/>
+    <use href="#pine-e" transform="translate(12 -1) scale(.25 .32)"/>
+    <use href="#pine-a" transform="translate(18 1) scale(.19 .25)"/>
+    <use href="#pine-c" transform="translate(25 0) scale(.28 .36)"/>
+  </g>
+
+  <g id="grove-c">
+    <use href="#pine-c" transform="translate(1 2) scale(.19 .24)"/>
+    <use href="#pine-e" transform="translate(6 0) scale(.27 .38)"/>
+    <use href="#pine-a" transform="translate(12 1) scale(.24 .33)"/>
+    <use href="#pine-d" transform="translate(17 -2) scale(.26 .35)"/>
+    <use href="#pine-b" transform="translate(24 1) scale(.21 .28)"/>
+  </g>
+
+  <g id="grove-d">
+    <use href="#pine-e" transform="translate(0 1) scale(.26 .35)"/>
+    <use href="#pine-d" transform="translate(5 -1) scale(.22 .29)"/>
+    <use href="#pine-c" transform="translate(11 2) scale(.21 .28)"/>
+    <use href="#pine-b" transform="translate(18 0) scale(.29 .4)"/>
+    <use href="#pine-a" transform="translate(24 1) scale(.24 .32)"/>
+  </g>
+
+  <!-- Eight reusable clusters.
+       Each cluster contains twenty trees. -->
+
+  <g id="cluster-a">
+    <use href="#grove-a"/>
+    <use href="#grove-c" transform="translate(29 -1)"/>
+    <use href="#grove-b" transform="translate(59 1)"/>
+    <use href="#grove-d" transform="translate(89 0)"/>
+  </g>
+
+  <g id="cluster-b">
+    <use href="#grove-d"/>
+    <use href="#grove-a" transform="translate(31 1) scale(.95 1.05)"/>
+    <use href="#grove-c" transform="translate(60 -2)"/>
+    <use href="#grove-b" transform="translate(90 0)"/>
+  </g>
+
+  <g id="cluster-c">
+    <use href="#grove-c"/>
+    <use href="#grove-b" transform="translate(30 2)"/>
+    <use href="#grove-d" transform="translate(58 -1) scale(1 .92)"/>
+    <use href="#grove-a" transform="translate(88 0)"/>
+  </g>
+
+  <g id="cluster-d">
+    <use href="#grove-b"/>
+    <use href="#grove-d" transform="translate(29 -2)"/>
+    <use href="#grove-a" transform="translate(59 1)"/>
+    <use href="#grove-c" transform="translate(90 0)"/>
+  </g>
+
+  <g id="cluster-e">
+    <use href="#cluster-a" transform="translate(115 0) scale(-1 .95)"/>
+  </g>
+
+  <g id="cluster-f">
+    <use href="#cluster-c" transform="translate(115 1) scale(-1 1.04)"/>
+  </g>
+
+  <g id="cluster-g">
+    <use href="#cluster-b" transform="translate(116 -1) scale(-1 .92)"/>
+  </g>
+
+  <g id="cluster-h">
+    <use href="#cluster-d" transform="translate(114 0) scale(-1 1.06)"/>
+  </g>
+
+  <!-- Larger reusable forest sections -->
+
+  <g id="forest-section-a">
+    <use href="#cluster-a"/>
+    <use href="#cluster-f" transform="translate(120 -2)"/>
+    <use href="#cluster-d" transform="translate(240 -3)"/>
+    <use href="#cluster-g" transform="translate(360 0)"/>
+  </g>
+
+  <g id="forest-section-b">
+    <use href="#cluster-h"/>
+    <use href="#cluster-c" transform="translate(120 2)"/>
+    <use href="#cluster-e" transform="translate(240 1)"/>
+    <use href="#cluster-b" transform="translate(360 -1)"/>
+  </g>
+
+  <g id="forest-section-c">
+    <use href="#cluster-d"/>
+    <use href="#cluster-g" transform="translate(120 -3)"/>
+    <use href="#cluster-b" transform="translate(240 0)"/>
+    <use href="#cluster-f" transform="translate(360 2)"/>
+  </g>
+
+  <!-- Depth 1: farthest and smallest trees -->
+
+  <g id="forest-row-1">
+    <use href="#forest-section-a" transform="translate(-8 300) scale(.54 .42)"/>
+    <use href="#forest-section-b" transform="translate(245 297) scale(.57 .39)"/>
+    <use href="#forest-section-c" transform="translate(510 302) scale(.51 .43)"/>
+    <use href="#forest-section-a" transform="translate(746 299) scale(.56 .40)"/>
+    <use href="#forest-section-b" transform="translate(1008 298) scale(.55 .43)"/>
+
+    <path d="M0 302Q125 297 245 301T510 304T746 302
+             T1008 301T1200 302V330H0Z"/>
+  </g>
+
+  <!-- Depth 2: dense distant woodland -->
+
+  <g id="forest-row-2">
+    <use href="#forest-section-b" transform="translate(-14 305) scale(.70 .55)"/>
+    <use href="#forest-section-c" transform="translate(314 303) scale(.68 .53)"/>
+    <use href="#forest-section-a" transform="translate(632 308) scale(.72 .57)"/>
+    <use href="#forest-section-b" transform="translate(970 305) scale(.70 .54)"/>
+
+    <path d="M0 307Q150 301 314 307T632 309
+             T970 307T1200 308V330H0Z"/>
+  </g>
+
+  <!-- Depth 3: middle forest -->
+
+  <g id="forest-row-3">
+    <use href="#forest-section-c" transform="translate(-20 311) scale(.86 .72)"/>
+    <use href="#forest-section-a" transform="translate(384 308) scale(.89 .69)"/>
+    <use href="#forest-section-b" transform="translate(804 310) scale(.87 .74)"/>
+
+    <path d="M0 313Q175 307 384 311T804 314
+             T1200 312V330H0Z"/>
+  </g>
+
+  <!-- Depth 4: closer woodland -->
+
+  <g id="forest-row-4">
+    <use href="#forest-section-a" transform="translate(-25 317) scale(1.06 .94)"/>
+    <use href="#forest-section-c" transform="translate(470 314) scale(1.05 .91)"/>
+    <use href="#cluster-h" transform="translate(960 318) scale(1.08 .96)"/>
+    <use href="#cluster-e" transform="translate(1086 316) scale(1.09 .93)"/>
+
+    <path d="M0 319Q230 313 470 317T960 320
+             T1200 319V335H0Z"/>
+  </g>
+
+  <!-- Depth 5: darkest foreground trees -->
+
+  <g id="forest-row-5">
+    <use href="#forest-section-b" transform="translate(-35 323) scale(1.28 1.16)"/>
+    <use href="#forest-section-c" transform="translate(568 321) scale(1.30 1.12)"/>
+    <use href="#cluster-a" transform="translate(1175 323) scale(1.25 1.14)"/>
+
+    <path d="M0 325Q270 320 568 324T1200 325V340H0Z"/>
+  </g>
+
+  <!-- Subtle light concentrated near the forest canopy -->
+
+  <linearGradient id="forest-light-fade"
+    gradientUnits="userSpaceOnUse"
+    x1="0" y1="286" x2="0" y2="320">
+    <stop stop-color="white" stop-opacity="0"/>
+    <stop offset=".2" stop-color="white" stop-opacity=".8"/>
+    <stop offset=".45" stop-color="white" stop-opacity=".6"/>
+    <stop offset=".75" stop-color="white" stop-opacity=".16"/>
+    <stop offset="1" stop-color="white" stop-opacity="0"/>
+  </linearGradient>
+
+  <mask id="forest-silhouette-mask"
+    maskUnits="userSpaceOnUse"
+    maskContentUnits="userSpaceOnUse"
+    x="0" y="275" width="1200" height="45">
+    <g fill="white">
+      <use href="#forest-row-1"/>
+      <use href="#forest-row-2"/>
+      <use href="#forest-row-3"/>
+      <use href="#forest-row-4"/>
+      <use href="#forest-row-5"/>
+    </g>
+  </mask>
+
+  <mask id="forest-light-mask"
+    maskUnits="userSpaceOnUse"
+    maskContentUnits="userSpaceOnUse"
+    x="0" y="275" width="1200" height="45">
+    <rect x="0" y="275" width="1200" height="45"
+          fill="url(#forest-light-fade)"/>
+  </mask>
+
+  <!-- ==================== CAMPSITE ==================== -->
+
+  <radialGradient id="camp-glow">
+    <stop stop-color="#e6b575" stop-opacity=".55"/>
+    <stop offset=".3" stop-color="#c88a48" stop-opacity=".17"/>
+    <stop offset="1" stop-color="#c88a48" stop-opacity="0"/>
+  </radialGradient>
+
 </defs>
 
 <style>
-  @keyframes avTwinkle{0%,100%{opacity:.25}50%{opacity:1}}
+
+  @keyframes avTwinkle{
+    0%,100%{opacity:.25}
+    50%{opacity:1}
+  }
+
   .s0{animation:avTwinkle 4.35s ease-in-out -2.83s infinite}
   .s1{animation:avTwinkle 3.94s ease-in-out -2.44s infinite}
   .s2{animation:avTwinkle 3.96s ease-in-out 0s infinite}
@@ -317,20 +653,30 @@
   .s52{animation:avTwinkle 4.29s ease-in-out -1.47s infinite}
   .s53{animation:avTwinkle 2.25s ease-in-out -.44s infinite}
   .s54{animation:avTwinkle 3.94s ease-in-out -2.14s infinite}
+
 </style>
 
-<!-- Atmospheric background -->
+<!-- ==================== BACKGROUND ==================== -->
+
 <rect width="1200" height="320" fill="url(#av-sky)"/>
 
-<!-- Cosmic dust -->
-<ellipse cx="230" cy="63" rx="250" ry="52" fill="url(#dust-blue)" transform="rotate(-12 230 63)"/>
-<ellipse cx="570" cy="94" rx="290" ry="65" fill="url(#dust-violet)" transform="rotate(-8 570 94)"/>
-<ellipse cx="940" cy="60" rx="220" ry="45" fill="url(#dust-blue)" transform="rotate(9 940 60)"/>
-<ellipse cx="780" cy="202" rx="350" ry="51" fill="url(#dust-violet)" opacity=".45"/>
+<ellipse cx="230" cy="63" rx="250" ry="52"
+  fill="url(#dust-blue)" transform="rotate(-12 230 63)"/>
 
-<rect width="1200" height="320" filter="url(#av-grain)" opacity=".4"/>
+<ellipse cx="570" cy="94" rx="290" ry="65"
+  fill="url(#dust-violet)" transform="rotate(-8 570 94)"/>
 
-<!-- Distant star clusters -->
+<ellipse cx="940" cy="60" rx="220" ry="45"
+  fill="url(#dust-blue)" transform="rotate(9 940 60)"/>
+
+<ellipse cx="780" cy="202" rx="350" ry="51"
+  fill="url(#dust-violet)" opacity=".45"/>
+
+<rect width="1200" height="320"
+  filter="url(#av-grain)" opacity=".4"/>
+
+<!-- ==================== DISTANT STARS ==================== -->
+
 <g fill="#c2cde5" opacity=".19">
   <circle cx="152" cy="73" r=".3"/>
   <circle cx="157" cy="69" r=".23"/>
@@ -344,6 +690,7 @@
   <circle cx="239" cy="81" r=".22"/>
   <circle cx="254" cy="68" r=".31"/>
   <circle cx="269" cy="93" r=".27"/>
+
   <circle cx="425" cy="53" r=".29"/>
   <circle cx="435" cy="58" r=".33"/>
   <circle cx="441" cy="71" r=".25"/>
@@ -355,6 +702,7 @@
   <circle cx="523" cy="89" r=".37"/>
   <circle cx="540" cy="77" r=".23"/>
   <circle cx="558" cy="93" r=".26"/>
+
   <circle cx="864" cy="56" r=".25"/>
   <circle cx="879" cy="62" r=".38"/>
   <circle cx="889" cy="74" r=".26"/>
@@ -391,8 +739,10 @@
   <circle cx="1083" cy="77" r=".3"/>
 </g>
 
-<!-- Upper stars -->
+<!-- ==================== UPPER STARS ==================== -->
+
 <g id="av-stars-upper" fill="#eef2fb">
+
   <g opacity=".99"><circle cx="21.7" cy="48.2" r=".94" opacity=".76" class="s0"/></g>
   <circle cx="35.2" cy="37.5" r="1.03" opacity=".52" class="s1"/>
   <g opacity=".73"><circle cx="64.2" cy="56.6" r=".82" opacity=".47" class="s2"/></g>
@@ -455,9 +805,11 @@
   <circle cx="1153.5" cy="37.1" r=".73" opacity=".57" class="s22"/>
   <circle cx="1171.3" cy="15.5" r=".92" opacity=".51" class="s30"/>
   <circle cx="1184.2" cy="32.8" r=".40" opacity=".38" class="s21"/>
+
 </g>
 
-<!-- Stars behind aurora -->
+<!-- ==================== VEIL STARS ==================== -->
+
 <g id="av-stars-veil" fill="#eef2fb" opacity=".09">
   <circle cx="18.6" cy="117.3" r=".78" class="s15"/>
   <circle cx="91.3" cy="195.7" r=".95" class="s29"/>
@@ -485,7 +837,8 @@
   <circle cx="1165.9" cy="162.8" r=".91" class="s33"/>
 </g>
 
-<!-- Lower stars -->
+<!-- ==================== LOWER STARS ==================== -->
+
 <g id="av-stars-lower" fill="#eef2fb" opacity=".62">
   <circle cx="28.1" cy="246.8" r=".67" class="s11"/>
   <circle cx="55.4" cy="272.1" r=".43" fill="#d9b25b" class="s28"/>
@@ -533,20 +886,35 @@
   <circle cx="1183.4" cy="298.3" r="1.03" class="s54"/>
 </g>
 
-<!-- Farthest mountain range -->
-<path d="M0 270 82 245 147 263 235 236 306 259 372 242 448 263 510 231 586 258 650 244 726 265 789 237 861 255 941 232 1013 260 1088 241 1154 256 1200 247V320H0Z"
+<!-- ==================== FAR MOUNTAINS ==================== -->
+
+<path
+  d="M0 270 82 245 147 263 235 236 306 259
+     372 242 448 263 510 231 586 258 650 244
+     726 265 789 237 861 255 941 232 1013 260
+     1088 241 1154 256 1200 247V320H0Z"
   fill="url(#m-far)"/>
 
-<!-- Flowing aurora -->
+<!-- ==================== MAIN AURORA ==================== -->
+
 <use href="#av-curtains"/>
 
 <!-- Horizon mist -->
-<g opacity=".12" filter="url(#av-flow2)" transform="translate(0,300) scale(1,-.35)">
-  <rect x="-100" y="92" width="1400" height="110" fill="url(#av-magenta)"/>
+
+<g opacity=".12" filter="url(#av-flow2)"
+   transform="translate(0,300) scale(1,-.35)">
+  <rect x="-100" y="92" width="1400" height="110"
+        fill="url(#av-magenta)"/>
 </g>
 
-<!-- Middle mountain range -->
-<path d="M0 275 55 256 113 269 164 242 237 268 289 249 347 273 406 240 469 263 535 250 597 270 694 239 768 267 831 256 881 272 914 236 979 263 1038 249 1092 273 1150 245 1200 263V320H0Z"
+<!-- ==================== MIDDLE MOUNTAINS ==================== -->
+
+<path
+  d="M0 275 55 256 113 269 164 242 237 268
+     289 249 347 273 406 240 469 263 535 250
+     597 270 694 239 768 267 831 256 881 272
+     914 236 979 263 1038 249 1092 273
+     1150 245 1200 263V320H0Z"
   fill="url(#m-back)"/>
 
 <g fill="#354359" opacity=".4">
@@ -556,16 +924,22 @@
   <path d="M914 236 938 246 927 251 920 244 906 249 905 246Z"/>
 </g>
 
-<path d="M0 275 55 256 113 269 164 242 237 268 289 249 347 273 406 240 469 263 535 250 597 270 694 239 768 267 831 256 881 272 914 236 979 263 1038 249 1092 273 1150 245 1200 263"
+<path
+  d="M0 275 55 256 113 269 164 242 237 268
+     289 249 347 273 406 240 469 263 535 250
+     597 270 694 239 768 267 831 256 881 272
+     914 236 979 263 1038 249 1092 273
+     1150 245 1200 263"
   fill="none" stroke="#3fffe6" stroke-width=".6" opacity=".10"/>
 
-<!-- Foreground mountains -->
+<!-- ==================== FOREGROUND MOUNTAINS ==================== -->
+
 <g transform="translate(0,-48) scale(1,1.15)">
+
   <use href="#m-shape" fill="url(#m-base)"/>
 
   <g clip-path="url(#m-clip)">
 
-    <!-- Transitional rock surfaces -->
     <g fill="url(#m-mid)">
       <path d="M80 264 150 280 164 320H112L101 297 109 289Z"/>
       <path d="M210 248 280 272 296 320H205L219 298 201 283 213 267Z"/>
@@ -577,7 +951,6 @@
       <path d="M1100 270 1170 284 1184 320H1120L1115 300 1127 291Z"/>
     </g>
 
-    <!-- Illuminated rock faces -->
     <g fill="url(#m-blue)">
       <use href="#face1"/>
       <use href="#face5"/>
@@ -595,7 +968,6 @@
       <use href="#face6"/>
     </g>
 
-    <!-- Snow accumulation -->
     <g fill="url(#m-snowBlue)">
       <use href="#snow1" opacity=".72"/>
       <use href="#snow5" opacity=".9"/>
@@ -609,21 +981,95 @@
     </g>
 
     <use href="#snow6" fill="url(#m-snowViolet)" opacity=".85"/>
+
   </g>
 </g>
 
-<!-- Synchronized aurora reflections -->
+<!-- Synchronized mountain illumination -->
+
 <g clip-path="url(#reflection-clip)">
   <g mask="url(#reflection-mask)" opacity=".19">
     <g filter="url(#reflection-soft)">
-      <use href="#av-curtains" transform="translate(0,192) scale(1,.55)"/>
+      <use href="#av-curtains"
+           transform="translate(0,192) scale(1,.55)"/>
     </g>
   </g>
 </g>
 
-<!-- Foreground skyline highlight -->
-<path d="M0 290 80 264 150 280 210 248 280 272 340 236 420 264 490 246 580 280 640 254 720 286 800 252 880 278 950 260 1030 292 1100 270 1170 284 1200 272"
+<!-- Mountain skyline -->
+
+<path
+  d="M0 290 80 264 150 280 210 248 280 272
+     340 236 420 264 490 246 580 280 640 254
+     720 286 800 252 880 278 950 260 1030 292
+     1100 270 1170 284 1200 272"
   transform="translate(0,-48) scale(1,1.15)"
   fill="none" stroke="#3fffe6" stroke-width=".6" opacity=".28"/>
+
+<!-- ==================== FOREST ATMOSPHERE ==================== -->
+
+<ellipse cx="240" cy="297" rx="260" ry="15"
+         fill="url(#forest-haze)"/>
+
+<ellipse cx="720" cy="299" rx="340" ry="15"
+         fill="url(#forest-haze)" opacity=".7"/>
+
+<ellipse cx="1090" cy="300" rx="180" ry="11"
+         fill="url(#forest-haze)" opacity=".5"/>
+
+<!-- ==================== DISTANT CAMPSITE ==================== -->
+
+<g id="distant-campsite">
+
+  <circle cx="464" cy="267" r="2.5"
+          fill="url(#camp-glow)"/>
+
+  <circle cx="464" cy="267" r=".4"
+          fill="#eac18a"/>
+
+  <animate attributeName="opacity"
+    values=".82;1;.89;.96;.84;.98;.82"
+    keyTimes="0;.17;.31;.48;.62;.85;1"
+    dur="5.7s"
+    repeatCount="indefinite"/>
+
+</g>
+
+<!-- ==================== DENSE FOREST ==================== -->
+
+<g id="forest-v5">
+
+  <!-- Farthest tree canopy -->
+  <use href="#forest-row-1" fill="url(#forest-deep)"/>
+
+  <!-- Distant woodland -->
+  <use href="#forest-row-2" fill="#09111b"/>
+
+  <!-- Middle forest -->
+  <use href="#forest-row-3" fill="url(#forest-middle)"/>
+
+  <!-- Near forest -->
+  <use href="#forest-row-4" fill="url(#forest-front)"/>
+
+  <!-- Darkest foreground -->
+  <use href="#forest-row-5" fill="#020407"/>
+
+</g>
+
+<!-- ==================== FOREST REFLECTIONS ==================== -->
+
+<!-- Reuses the existing animated aurora.
+     No independent or randomly colored tree animations. -->
+
+<g id="forest-aurora-light"
+   mask="url(#forest-silhouette-mask)"
+   opacity=".075">
+
+  <g mask="url(#forest-light-mask)">
+    <use href="#av-curtains"
+         transform="translate(0,272) scale(1,.22)"/>
+  </g>
+
+</g>
 
 </svg>

@@ -1,0 +1,713 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1200" height="320"
+     viewBox="0 0 1200 320">
+
+  <defs>
+
+    <!-- ==================================
+         TITANIUM FRAME
+    =================================== -->
+
+    <linearGradient id="metalTop"
+                    x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d2d5d7"/>
+      <stop offset=".25" stop-color="#858a8e"/>
+      <stop offset=".75" stop-color="#686d71"/>
+      <stop offset="1" stop-color="#303438"/>
+    </linearGradient>
+
+    <linearGradient id="metalBottom"
+                    x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a1a5a9"/>
+      <stop offset=".2" stop-color="#666a6e"/>
+      <stop offset=".8" stop-color="#4b4f53"/>
+      <stop offset="1" stop-color="#222629"/>
+    </linearGradient>
+
+    <linearGradient id="metalLeft"
+                    x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#bfc3c6"/>
+      <stop offset=".35" stop-color="#83888c"/>
+      <stop offset="1" stop-color="#383c40"/>
+    </linearGradient>
+
+    <linearGradient id="metalRight"
+                    x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8c9195"/>
+      <stop offset=".35" stop-color="#575c60"/>
+      <stop offset="1" stop-color="#292d31"/>
+    </linearGradient>
+
+    <!-- Rounded outer canvas -->
+
+    <clipPath id="outerFrame">
+      <rect width="1200" height="320" rx="12"/>
+    </clipPath>
+
+    <!--
+      IMPORTANT:
+      All artwork and shadows are restricted
+      to the interior of the metallic frame.
+    -->
+
+    <clipPath id="interiorClip">
+      <rect x="8" y="8"
+            width="1184" height="304"
+            rx="4"/>
+    </clipPath>
+
+    <!-- ==================================
+         GUITAR FRET MATERIAL
+    =================================== -->
+
+    <linearGradient id="fret"
+                    x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#232426"/>
+      <stop offset=".25" stop-color="#8a8e91"/>
+      <stop offset=".48" stop-color="#a0a3a5"/>
+      <stop offset=".72" stop-color="#4b4e51"/>
+      <stop offset="1" stop-color="#17181a"/>
+    </linearGradient>
+
+    <radialGradient id="inlay"
+                    cx=".35" cy=".25" r=".8">
+      <stop stop-color="#e0e1df"/>
+      <stop offset=".65" stop-color="#b4b5b4"/>
+      <stop offset="1" stop-color="#64676a"/>
+    </radialGradient>
+
+    <!-- ==================================
+         VINYL MATERIAL
+    =================================== -->
+
+    <radialGradient id="vinylSurface">
+      <stop stop-color="#171717"/>
+      <stop offset=".35" stop-color="#101010"/>
+      <stop offset=".65" stop-color="#191919"/>
+      <stop offset=".95" stop-color="#101010"/>
+      <stop offset="1" stop-color="#292929"/>
+    </radialGradient>
+
+    <radialGradient id="label">
+      <stop stop-color="#191919"/>
+      <stop offset=".85" stop-color="#101010"/>
+      <stop offset="1" stop-color="#080808"/>
+    </radialGradient>
+
+    <linearGradient id="reflection"
+                    x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset=".4" stop-color="#ffffff" stop-opacity=".02"/>
+      <stop offset=".5" stop-color="#ffffff" stop-opacity=".12"/>
+      <stop offset=".6" stop-color="#ffffff" stop-opacity=".02"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Shadows -->
+
+    <filter id="shadow"
+            x="-30%" y="-30%"
+            width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+
+    <clipPath id="recordClip">
+      <circle r="134"/>
+    </clipPath>
+
+    <clipPath id="albumClip">
+      <rect width="242" height="242" rx="2"/>
+    </clipPath>
+
+    <!-- ==================================
+         ALBUM SLEEVE MATERIAL
+    =================================== -->
+
+    <linearGradient id="sleeveSurface"
+                    x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#303b40"/>
+      <stop offset=".5" stop-color="#202a30"/>
+      <stop offset="1" stop-color="#11191e"/>
+    </linearGradient>
+
+    <linearGradient id="sleeveSheen"
+                    x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffffff" stop-opacity=".06"/>
+      <stop offset=".5" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".12"/>
+    </linearGradient>
+
+    <!-- ==================================
+         RECORD GROOVES
+    =================================== -->
+
+    <g id="grooves" fill="none" stroke-width=".8">
+
+      <circle r="48" stroke="#353535"/>
+      <circle r="50" stroke="#080808"/>
+      <circle r="52" stroke="#292929"/>
+      <circle r="54" stroke="#050505"/>
+      <circle r="56" stroke="#383838"/>
+      <circle r="58" stroke="#080808"/>
+      <circle r="60" stroke="#252525"/>
+      <circle r="62" stroke="#080808"/>
+      <circle r="64" stroke="#313131"/>
+      <circle r="66" stroke="#080808"/>
+      <circle r="68" stroke="#393939"/>
+      <circle r="70" stroke="#080808"/>
+      <circle r="72" stroke="#252525"/>
+      <circle r="74" stroke="#101010"/>
+      <circle r="76" stroke="#383838"/>
+      <circle r="78" stroke="#080808"/>
+      <circle r="80" stroke="#313131"/>
+      <circle r="82" stroke="#080808"/>
+      <circle r="84" stroke="#424242"/>
+      <circle r="86" stroke="#080808"/>
+      <circle r="88" stroke="#353535"/>
+      <circle r="90" stroke="#080808"/>
+      <circle r="92" stroke="#292929"/>
+      <circle r="94" stroke="#050505"/>
+      <circle r="96" stroke="#383838"/>
+      <circle r="98" stroke="#080808"/>
+      <circle r="100" stroke="#252525"/>
+      <circle r="102" stroke="#080808"/>
+      <circle r="104" stroke="#313131"/>
+      <circle r="106" stroke="#080808"/>
+      <circle r="108" stroke="#393939"/>
+      <circle r="110" stroke="#080808"/>
+      <circle r="112" stroke="#252525"/>
+      <circle r="114" stroke="#101010"/>
+      <circle r="116" stroke="#383838"/>
+      <circle r="118" stroke="#080808"/>
+      <circle r="120" stroke="#313131"/>
+      <circle r="122" stroke="#080808"/>
+      <circle r="124" stroke="#424242"/>
+
+    </g>
+
+    <!-- Reusable metallic fret wire -->
+
+    <g id="fretWire">
+
+      <rect y="1"
+            width="666" height="4"
+            rx="1.5"
+            fill="#000000"
+            opacity=".8"/>
+
+      <rect width="666" height="3"
+            rx="1.5"
+            fill="url(#fret)"/>
+
+    </g>
+
+    <!-- Reusable fretboard dot -->
+
+    <g id="dot">
+      <circle r="4.4" fill="#242424"/>
+      <circle r="3.7" fill="url(#inlay)"/>
+    </g>
+
+    <!-- Explicit indicator -->
+
+    <g id="explicit">
+
+      <rect width="15" height="15"
+            rx="2"
+            fill="#303030"/>
+
+      <text x="7.5" y="11.2"
+            text-anchor="middle"
+            font-family="Arial, sans-serif"
+            font-size="10"
+            font-weight="bold"
+            fill="#c8c8c8">E</text>
+
+    </g>
+
+  </defs>
+
+  <!-- ==================================
+       OUTER CANVAS
+    =================================== -->
+
+  <g clip-path="url(#outerFrame)">
+
+    <rect width="1200" height="320"
+          fill="#050505"/>
+
+    <!-- ==================================
+         ISOLATED INTERIOR CONTENT
+
+         Nothing inside this group can
+         overlap the metallic border.
+    =================================== -->
+
+    <g clip-path="url(#interiorClip)">
+
+      <!-- ==================================
+           SECTION HEADINGS
+      =================================== -->
+
+      <g font-family="Georgia, 'Times New Roman', serif"
+         font-size="21"
+         letter-spacing="1.5"
+         fill="#bfc2c5"
+         text-anchor="middle">
+
+        <text x="248" y="43">Currently Playing</text>
+
+        <text x="831" y="43">Recently Played</text>
+
+      </g>
+
+      <!-- ==================================
+           ANIMATED VINYL RECORD
+      =================================== -->
+
+      <g transform="translate(156 177)">
+
+        <!-- One-time slide-out animation -->
+
+        <animateTransform
+          attributeName="transform"
+          type="translate"
+          values="156 177;305 177"
+          begin=".8s"
+          dur="1.6s"
+          calcMode="spline"
+          keyTimes="0;1"
+          keySplines=".22 .61 .36 1"
+          fill="freeze"/>
+
+        <g transform="scale(.866 .866)">
+
+          <!-- Record shadow -->
+
+          <ellipse cx="3" cy="8"
+                   rx="135" ry="130"
+                   fill="#000000"
+                   opacity=".8"
+                   filter="url(#shadow)"/>
+
+          <!-- Physical perspective -->
+
+          <g transform="scale(1 .96)">
+
+            <!-- Subtle record warp -->
+
+            <g>
+
+              <animateTransform
+                attributeName="transform"
+                type="scale"
+                values="1 1;1 .994;1 1;1 1.006;1 1"
+                keyTimes="0;.25;.5;.75;1"
+                calcMode="spline"
+                keySplines=".42 0 .58 1;
+                            .42 0 .58 1;
+                            .42 0 .58 1;
+                            .42 0 .58 1"
+                begin=".8s"
+                dur="1.8s"
+                repeatCount="indefinite"/>
+
+              <!-- Rotating vinyl -->
+
+              <g>
+
+                <animateTransform
+                  attributeName="transform"
+                  type="rotate"
+                  from="0 0 0"
+                  to="360 0 0"
+                  begin=".8s"
+                  dur="1.8s"
+                  calcMode="linear"
+                  repeatCount="indefinite"/>
+
+                <circle r="134"
+                        fill="url(#vinylSurface)"/>
+
+                <!-- Outer edge -->
+
+                <circle r="133"
+                        fill="none"
+                        stroke="#444444"
+                        stroke-width=".8"/>
+
+                <circle r="131"
+                        fill="none"
+                        stroke="#080808"
+                        stroke-width="1.5"/>
+
+                <circle r="128"
+                        fill="none"
+                        stroke="#303030"
+                        stroke-width=".8"/>
+
+                <!-- Record grooves -->
+
+                <use xlink:href="#grooves"/>
+
+                <!-- Track separation bands -->
+
+                <g fill="none" stroke="#090909">
+
+                  <circle r="71" stroke-width="2.3"/>
+                  <circle r="95" stroke-width="2.6"/>
+                  <circle r="119" stroke-width="2"/>
+
+                </g>
+
+                <!-- Rotating surface imperfections -->
+
+                <g fill="none" stroke-linecap="round">
+
+                  <path d="M-96 -38 A103 103 0 0 1 -42 -94"
+                        stroke="#656565"
+                        stroke-width=".7"
+                        opacity=".28"/>
+
+                  <path d="M62 86 A106 106 0 0 0 105 14"
+                        stroke="#555555"
+                        stroke-width=".7"
+                        opacity=".22"/>
+
+                  <path d="M-116 18 A118 118 0 0 0 -76 90"
+                        stroke="#777777"
+                        stroke-width=".6"
+                        opacity=".18"/>
+
+                  <path d="M25 -82 A86 86 0 0 1 74 -44"
+                        stroke="#666666"
+                        stroke-width=".6"
+                        opacity=".24"/>
+
+                  <path d="M-38 54 A66 66 0 0 1 -63 19"
+                        stroke="#555555"
+                        stroke-width=".5"
+                        opacity=".23"/>
+
+                  <path d="M104 -58 A119 119 0 0 1 119 -3"
+                        stroke="#555555"
+                        stroke-width=".5"
+                        opacity=".2"/>
+
+                </g>
+
+                <!-- Inner dead wax -->
+
+                <circle r="44" fill="#101010"/>
+
+                <circle r="43"
+                        fill="none"
+                        stroke="#292929"
+                        stroke-width=".8"/>
+
+                <circle r="40"
+                        fill="none"
+                        stroke="#202020"
+                        stroke-width=".6"/>
+
+                <!-- Matte black centre label -->
+
+                <circle r="37" fill="url(#label)"/>
+
+                <circle r="36.5"
+                        fill="none"
+                        stroke="#292929"
+                        stroke-width=".7"/>
+
+                <circle r="28"
+                        fill="none"
+                        stroke="#1d1d1d"
+                        stroke-width=".6"/>
+
+                <circle r="23"
+                        fill="none"
+                        stroke="#171717"
+                        stroke-width=".6"/>
+
+              </g>
+
+              <!-- Stationary reflections -->
+
+              <g clip-path="url(#recordClip)"
+                 transform="rotate(-20)">
+
+                <path d="M-14 -140
+                         L30 -140
+                         L7 -38
+                         L-7 -38 Z"
+                      fill="url(#reflection)"/>
+
+                <path d="M-7 38
+                         L7 38
+                         L28 140
+                         L-30 140 Z"
+                      fill="url(#reflection)"/>
+
+              </g>
+
+            </g>
+
+            <!-- Fixed spindle hole -->
+
+            <circle r="3.8"
+                    fill="#030303"
+                    stroke="#444444"
+                    stroke-width=".8"/>
+
+          </g>
+
+        </g>
+
+      </g>
+
+      <!-- ==================================
+           STRAIGHT ALBUM SLEEVE
+      =================================== -->
+
+      <g transform="translate(35 56)">
+
+        <!-- Sleeve shadow -->
+
+        <rect x="4" y="5"
+              width="242" height="242"
+              rx="2"
+              fill="#000000"
+              opacity=".8"
+              filter="url(#shadow)"/>
+
+        <!-- Cardboard thickness -->
+
+        <rect x="2" y="2"
+              width="242" height="242"
+              rx="2"
+              fill="#101010"
+              stroke="#292929"
+              stroke-width=".8"/>
+
+        <!-- Placeholder artwork -->
+
+        <g clip-path="url(#albumClip)">
+
+          <rect width="242" height="242"
+                fill="url(#sleeveSurface)"/>
+
+          <circle cx="163" cy="69"
+                  r="33"
+                  fill="#b5c4b7"
+                  opacity=".8"/>
+
+          <path d="M0 190
+                   L63 81
+                   L131 179
+                   L177 118
+                   L242 194
+                   V242 H0 Z"
+                fill="#18282d"/>
+
+          <path d="M0 213
+                   L76 146
+                   L153 203
+                   L242 167
+                   V242 H0 Z"
+                fill="#0c151b"/>
+
+          <path d="M0 231
+                   L58 199
+                   L135 225
+                   L199 197
+                   L242 218
+                   V242 H0 Z"
+                fill="#080e12"/>
+
+          <rect width="242" height="242"
+                fill="url(#sleeveSheen)"/>
+
+        </g>
+
+        <!-- Cover edge details -->
+
+        <rect x=".5" y=".5"
+              width="241" height="241"
+              rx="2"
+              fill="none"
+              stroke="#ffffff"
+              stroke-opacity=".12"/>
+
+        <path d="M2 3 V239"
+              stroke="#ffffff"
+              stroke-opacity=".15"
+              stroke-width="1.2"/>
+
+        <path d="M241 3 V239"
+              stroke="#070707"
+              stroke-width="2"/>
+
+      </g>
+
+      <!-- ==================================
+           RECENTLY PLAYED ALBUMS
+      =================================== -->
+
+      <g font-family="Arial, Helvetica, sans-serif">
+
+        <!-- Album 1 -->
+
+        <g transform="translate(0 83)">
+
+          <use xlink:href="#dot" x="502"/>
+
+          <text x="532" y="7"
+                font-size="22"
+                fill="#d5d5d5">In Rainbows</text>
+
+          <text x="1150" y="7"
+                font-size="18"
+                text-anchor="end"
+                fill="#929292">Radiohead</text>
+
+        </g>
+
+        <use xlink:href="#fretWire"
+             x="484" y="111"/>
+
+        <!-- Album 2 -->
+
+        <g transform="translate(0 147)">
+
+          <use xlink:href="#dot" x="502"/>
+
+          <text x="532" y="7"
+                font-size="22"
+                fill="#d5d5d5">Odessey and Oracle</text>
+
+          <text x="1150" y="7"
+                font-size="18"
+                text-anchor="end"
+                fill="#929292">The Zombies</text>
+
+        </g>
+
+        <use xlink:href="#fretWire"
+             x="484" y="175"/>
+
+        <!-- Album 3 -->
+
+        <g transform="translate(0 211)">
+
+          <use xlink:href="#dot" x="494"/>
+          <use xlink:href="#dot" x="510"/>
+
+          <text x="532" y="7"
+                font-size="22"
+                fill="#d5d5d5">Paranoid</text>
+
+          <text x="1150" y="7"
+                font-size="18"
+                text-anchor="end"
+                fill="#929292">Black Sabbath</text>
+
+        </g>
+
+        <use xlink:href="#fretWire"
+             x="484" y="239"/>
+
+        <!-- Album 4 -->
+
+        <g transform="translate(0 275)">
+
+          <use xlink:href="#dot" x="502"/>
+
+          <text x="532" y="7"
+                font-size="22"
+                fill="#d5d5d5">The Marshall Mathers LP</text>
+
+          <use xlink:href="#explicit"
+               x="806" y="-8"/>
+
+          <text x="1150" y="7"
+                font-size="18"
+                text-anchor="end"
+                fill="#929292">Eminem</text>
+
+        </g>
+
+      </g>
+
+    </g>
+
+    <!-- ==================================
+         TITANIUM FRAME
+
+         RENDERED LAST.
+         No artwork, shadows, or animations
+         can overlap these surfaces.
+    =================================== -->
+
+    <g id="titaniumFrame">
+
+      <!-- Top face -->
+
+      <path d="M0 0
+               H1200
+               L1192 8
+               H8
+               Z"
+            fill="url(#metalTop)"/>
+
+      <!-- Bottom face -->
+
+      <path d="M0 320
+               H1200
+               L1192 312
+               H8
+               Z"
+            fill="url(#metalBottom)"/>
+
+      <!-- Left face -->
+
+      <path d="M0 0
+               L8 8
+               V312
+               L0 320
+               Z"
+            fill="url(#metalLeft)"/>
+
+      <!-- Right face -->
+
+      <path d="M1200 0
+               L1192 8
+               V312
+               L1200 320
+               Z"
+            fill="url(#metalRight)"/>
+
+      <!-- Continuous outer edge -->
+
+      <rect x=".7" y=".7"
+            width="1198.6" height="318.6"
+            rx="11"
+            fill="none"
+            stroke="#92979a"
+            stroke-width=".8"/>
+
+      <!-- Continuous inner edge -->
+
+      <rect x="7.5" y="7.5"
+            width="1185" height="305"
+            rx="5"
+            fill="none"
+            stroke="#303337"
+            stroke-width="1"/>
+
+    </g>
+
+  </g>
+
+</svg>

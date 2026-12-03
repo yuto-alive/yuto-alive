@@ -1072,4 +1072,464 @@
 
 </g>
 
+     <!-- ==================== ANTIQUE WALNUT FRAME ==================== -->
+
+<defs>
+
+  <!-- Matte antique walnut -->
+
+  <linearGradient id="aw-wood" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#655044"/>
+    <stop offset=".18" stop-color="#514034"/>
+    <stop offset=".4" stop-color="#49382c"/>
+    <stop offset=".7" stop-color="#34271f"/>
+    <stop offset="1" stop-color="#231a15"/>
+  </linearGradient>
+
+  <!-- Sculpted wooden relief -->
+
+  <linearGradient id="aw-carving" x1="0" y1="0" x2=".8" y2="1">
+    <stop offset="0" stop-color="#776050"/>
+    <stop offset=".25" stop-color="#5c493a"/>
+    <stop offset=".55" stop-color="#4a392e"/>
+    <stop offset="1" stop-color="#241b15"/>
+  </linearGradient>
+
+  <radialGradient id="aw-flower">
+    <stop offset="0" stop-color="#80634b"/>
+    <stop offset=".45" stop-color="#594331"/>
+    <stop offset="1" stop-color="#2c2018"/>
+  </radialGradient>
+
+  <!-- Subtle natural wood grain -->
+
+  <pattern id="aw-grain"
+           width="96" height="8"
+           patternUnits="userSpaceOnUse">
+
+    <g fill="none" stroke-width=".35">
+
+      <path d="M0 2 Q24 1 48 2 T96 2"
+            stroke="#90735a" opacity=".17"/>
+
+      <path d="M0 4 Q24 5 48 4 T96 4"
+            stroke="#1a120d" opacity=".28"/>
+
+      <path d="M0 6 Q24 5 48 6 T96 6"
+            stroke="#90735a" opacity=".12"/>
+
+    </g>
+
+  </pattern>
+
+  <!-- Subtle carved depth -->
+
+  <filter id="aw-shadow"
+          x="-30%" y="-30%"
+          width="160%" height="160%">
+
+    <feDropShadow dx=".5" dy="1"
+                  stdDeviation=".65"
+                  flood-color="#100b08"
+                  flood-opacity=".8"/>
+
+  </filter>
+
+  <!-- ==================== WOODEN RAIL ==================== -->
+
+  <g id="aw-rail">
+
+    <rect width="1200" height="8"
+          fill="url(#aw-wood)"/>
+
+    <rect width="1200" height="8"
+          fill="url(#aw-grain)"/>
+
+    <!-- Outer molding highlight -->
+
+    <path d="M0 1.3 H1200"
+          stroke="#806953"
+          stroke-width=".7"
+          opacity=".4"/>
+
+    <!-- Recessed molding -->
+
+    <path d="M0 3 H1200"
+          stroke="#291e16"
+          stroke-width=".8"/>
+
+    <path d="M0 4 H1200"
+          stroke="#68513e"
+          stroke-width=".6"
+          opacity=".5"/>
+
+    <!-- Dark inner edge -->
+
+    <path d="M0 7 H1200"
+          stroke="#1a120d"
+          stroke-width="1"/>
+
+  </g>
+
+  <!-- ==================== ACANTHUS LEAF ==================== -->
+
+  <g id="aw-leaf">
+
+    <path d="M0 0
+             C5 -5 12 -8 19 -6
+             C23 -7 28 -5 31 -3
+             C23 -4 20 0 16 2
+             C10 7 4 5 0 0 Z"
+          fill="url(#aw-carving)"
+          stroke="#271b13"
+          stroke-width=".65"/>
+
+    <!-- Raised central vein -->
+
+    <path d="M2 0 Q15 -5 27 -3"
+          fill="none"
+          stroke="#94765b"
+          stroke-width=".65"
+          stroke-opacity=".4"/>
+
+    <!-- Recessed leaf veins -->
+
+    <g fill="none"
+       stroke="#2b2017"
+       stroke-width=".55">
+
+      <path d="M9 -2 L12 -5"/>
+      <path d="M15 -3 L19 -5"/>
+      <path d="M9 -1 L12 3"/>
+      <path d="M16 -2 L19 1"/>
+
+    </g>
+
+  </g>
+
+  <!-- ==================== FLOWER PETAL ==================== -->
+
+  <g id="aw-petal">
+
+    <path d="M0 0
+             C-4 -2 -5 -7 -2 -10
+             C0 -12 4 -8 4 -5
+             Q4 -2 0 0 Z"
+          fill="url(#aw-carving)"
+          stroke="#291d15"
+          stroke-width=".6"/>
+
+    <path d="M0 -2 Q-2 -6 -1 -9"
+          fill="none"
+          stroke="#93765d"
+          stroke-width=".6"
+          opacity=".4"/>
+
+  </g>
+
+  <!-- ==================== CORNER SCROLL ==================== -->
+
+  <g id="aw-scroll">
+
+    <!-- Carved shadow -->
+
+    <path d="M10 8
+             C19 18 25 1 38 6
+             S52 15 56 5
+             C59 0 66 2 64 7"
+          fill="none"
+          stroke="#231a13"
+          stroke-width="4"
+          stroke-linecap="round"/>
+
+    <!-- Raised wood -->
+
+    <path d="M10 7
+             C19 17 25 0 38 5
+             S52 14 56 4
+             C59 -1 66 1 64 6"
+          fill="none"
+          stroke="#645040"
+          stroke-width="2.5"
+          stroke-linecap="round"/>
+
+    <!-- Subtle edge detail -->
+
+    <path d="M13 7
+             C22 14 26 1 38 5
+             S51 12 55 5"
+          fill="none"
+          stroke="#94765b"
+          stroke-width=".45"
+          stroke-opacity=".25"
+          stroke-linecap="round"/>
+
+  </g>
+
+  <!-- ==================== FLORAL CORNER ==================== -->
+
+  <g id="aw-corner" filter="url(#aw-shadow)">
+
+    <!-- Fan of carved acanthus leaves -->
+
+    <g transform="translate(9 9)">
+
+      <use href="#aw-leaf"
+           transform="rotate(0)"/>
+
+      <use href="#aw-leaf"
+           transform="rotate(30) scale(.78)"/>
+
+      <use href="#aw-leaf"
+           transform="rotate(60) scale(.78)"/>
+
+      <use href="#aw-leaf"
+           transform="rotate(90)"/>
+
+    </g>
+
+    <!-- Horizontal scrollwork -->
+
+    <use href="#aw-scroll"/>
+
+    <!-- Vertical scrollwork -->
+
+    <use href="#aw-scroll"
+         transform="rotate(90 9 9)"/>
+
+    <!-- Central carved flower -->
+
+    <g transform="translate(9 9) scale(.78)">
+
+      <use href="#aw-petal" transform="rotate(0)"/>
+      <use href="#aw-petal" transform="rotate(45)"/>
+      <use href="#aw-petal" transform="rotate(90)"/>
+      <use href="#aw-petal" transform="rotate(135)"/>
+      <use href="#aw-petal" transform="rotate(180)"/>
+      <use href="#aw-petal" transform="rotate(225)"/>
+      <use href="#aw-petal" transform="rotate(270)"/>
+      <use href="#aw-petal" transform="rotate(315)"/>
+
+      <!-- Flower centre -->
+
+      <circle r="3.5"
+              fill="url(#aw-flower)"
+              stroke="#2c2018"
+              stroke-width=".7"/>
+
+      <circle r="1.2"
+              fill="#826750"
+              opacity=".65"/>
+
+    </g>
+
+  </g>
+
+  <!-- ==================== ROCOCO SCROLLWORK ==================== -->
+
+  <g id="aw-half-scroll">
+
+    <path d="M0 11
+             C6 -7 16 3 12 8
+             C8 14 24 13 33 6
+             Q45 -1 60 5
+             C45 4 40 15 26 15
+             Q13 17 0 11 Z"
+          fill="url(#aw-carving)"
+          stroke="#211711"
+          stroke-width=".8"/>
+
+    <!-- Raised carved edge -->
+
+    <path d="M4 10
+             Q22 18 38 7
+             Q48 2 56 5"
+          fill="none"
+          stroke="#94765b"
+          stroke-width=".8"
+          stroke-opacity=".42"/>
+
+    <!-- Internal carved spiral -->
+
+    <path d="M4 10
+             C7 3 12 4 10 7
+             Q8 11 6 8"
+          fill="none"
+          stroke="#302219"
+          stroke-width="1"
+          stroke-linecap="round"/>
+
+    <!-- Leaf grooves -->
+
+    <path d="M26 12 L31 7
+             M35 10 L41 5
+             M43 7 L49 4"
+          fill="none"
+          stroke="#2d2017"
+          stroke-width=".65"/>
+
+  </g>
+
+  <!-- ==================== CENTRAL ORNAMENT ==================== -->
+
+  <g id="aw-center" filter="url(#aw-shadow)">
+
+    <use href="#aw-half-scroll"/>
+
+    <use href="#aw-half-scroll"
+         transform="scale(-1 1)"/>
+
+    <!-- Small central crest -->
+
+    <path d="M0 2
+             Q-6 8 0 14
+             Q6 8 0 2Z"
+          fill="url(#aw-carving)"
+          stroke="#2c2018"
+          stroke-width=".7"/>
+
+    <path d="M0 4 V11"
+          stroke="#8b7058"
+          stroke-width=".65"
+          opacity=".45"/>
+
+  </g>
+
+  <!-- ==================== FRAME GEOMETRY ==================== -->
+
+  <clipPath id="aw-outer">
+    <rect width="1200" height="320" rx="5"/>
+  </clipPath>
+
+  <!-- Individual mitred faces -->
+
+  <clipPath id="aw-top">
+    <path d="M0 0 H1200 L1192 8 H8 Z"/>
+  </clipPath>
+
+  <clipPath id="aw-bottom">
+    <path d="M0 320 H1200 L1192 312 H8 Z"/>
+  </clipPath>
+
+  <clipPath id="aw-left">
+    <path d="M0 0 L8 8 V312 L0 320 Z"/>
+  </clipPath>
+
+  <clipPath id="aw-right">
+    <path d="M1200 0 L1192 8 V312 L1200 320 Z"/>
+  </clipPath>
+
+</defs>
+
+<!-- ==================== ANTIQUE FRAME TOP LAYER ==================== -->
+
+<g id="antique-walnut-frame"
+   clip-path="url(#aw-outer)">
+
+  <!-- Continuous wooden foundation
+       Prevents gaps at the mitred joints -->
+
+  <path d="M0 0 H1200 V320 H0 Z
+           M8 8 V312 H1192 V8 Z"
+        fill="#302219"
+        fill-rule="evenodd"/>
+
+  <!-- ==================== TOP RAIL ==================== -->
+
+  <g clip-path="url(#aw-top)">
+    <use href="#aw-rail"/>
+  </g>
+
+  <!-- ==================== BOTTOM RAIL ==================== -->
+
+  <g clip-path="url(#aw-bottom)">
+
+    <use href="#aw-rail"
+         transform="translate(0 320) scale(1 -1)"/>
+
+  </g>
+
+  <!-- ==================== LEFT RAIL ==================== -->
+
+  <g clip-path="url(#aw-left)">
+
+    <use href="#aw-rail"
+         transform="translate(0 320) rotate(-90)"/>
+
+  </g>
+
+  <!-- ==================== RIGHT RAIL ==================== -->
+
+  <g clip-path="url(#aw-right)">
+
+    <use href="#aw-rail"
+         transform="translate(1200 0) rotate(90)"/>
+
+  </g>
+
+  <!-- Fine continuous outer molding -->
+
+  <rect x="1.5" y="1.5"
+        width="1197" height="317"
+        rx="4"
+        fill="none"
+        stroke="#6b5544"
+        stroke-width=".7"/>
+
+  <!-- Recessed inner molding -->
+
+  <rect x="7.2" y="7.2"
+        width="1185.6" height="305.6"
+        rx="2"
+        fill="none"
+        stroke="#201711"
+        stroke-width="1.1"/>
+
+  <!-- ==================== FOUR FLORAL CORNERS ==================== -->
+
+  <!-- Top left -->
+
+  <use href="#aw-corner"/>
+
+  <!-- Top right -->
+
+  <use href="#aw-corner"
+       transform="translate(1200 0) scale(-1 1)"/>
+
+  <!-- Bottom left -->
+
+  <use href="#aw-corner"
+       transform="translate(0 320) scale(1 -1)"/>
+
+  <!-- Bottom right -->
+
+  <use href="#aw-corner"
+       transform="translate(1200 320) scale(-1 -1)"/>
+
+  <!-- ==================== CENTRAL ORNAMENTS ==================== -->
+
+  <!-- Top -->
+
+  <use href="#aw-center"
+       transform="translate(600 0)"/>
+
+  <!-- Bottom -->
+
+  <use href="#aw-center"
+       transform="translate(600 320) scale(1 -1)"/>
+
+  <!-- Left -->
+
+  <use href="#aw-center"
+       transform="translate(0 160) rotate(-90) scale(.7)"/>
+
+  <!-- Right -->
+
+  <use href="#aw-center"
+       transform="translate(1200 160) rotate(90) scale(.7)"/>
+
+</g>
+
+<!-- ==================== END OF ANTIQUE FRAME ==================== -->
+
 </svg>
